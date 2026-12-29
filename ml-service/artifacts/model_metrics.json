@@ -1,0 +1,86 @@
+{
+  "dataset_rows": 2400,
+  "train_rows": 1920,
+  "test_rows": 480,
+  "positive_class_rate": 0.4846,
+  "missing_values_imputed_median": {
+    "experience_years": 59,
+    "ats_score": 70
+  },
+  "readiness_classifier": {
+    "selected_model": "RandomForestClassifier",
+    "candidates": {
+      "LogisticRegression": {
+        "cv_f1": 0.9469,
+        "test_accuracy": 0.9708,
+        "test_f1": 0.9702,
+        "test_roc_auc": 0.9965,
+        "confusion_matrix": [
+          [
+            238,
+            9
+          ],
+          [
+            5,
+            228
+          ]
+        ]
+      },
+      "RandomForestClassifier": {
+        "cv_f1": 0.9539,
+        "test_accuracy": 0.9667,
+        "test_f1": 0.9665,
+        "test_roc_auc": 0.9975,
+        "confusion_matrix": [
+          [
+            233,
+            14
+          ],
+          [
+            2,
+            231
+          ]
+        ]
+      },
+      "GradientBoostingClassifier": {
+        "cv_f1": 0.9489,
+        "test_accuracy": 0.9667,
+        "test_f1": 0.9662,
+        "test_roc_auc": 0.9973,
+        "confusion_matrix": [
+          [
+            235,
+            12
+          ],
+          [
+            4,
+            229
+          ]
+        ]
+      }
+    }
+  },
+  "upskilling_regressor": {
+    "selected_model": "Ridge",
+    "candidates": {
+      "Ridge": {
+        "cv_mae": 0.8102,
+        "test_mae_weeks": 0.8093,
+        "test_rmse_weeks": 1.0145,
+        "test_r2": 0.9471
+      },
+      "RandomForestRegressor": {
+        "cv_mae": 0.8498,
+        "test_mae_weeks": 0.8284,
+        "test_rmse_weeks": 1.0701,
+        "test_r2": 0.9411
+      },
+      "GradientBoostingRegressor": {
+        "cv_mae": 0.8351,
+        "test_mae_weeks": 0.8169,
+        "test_rmse_weeks": 1.0481,
+        "test_r2": 0.9435
+      }
+    }
+  }
+}

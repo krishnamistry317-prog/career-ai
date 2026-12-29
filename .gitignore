@@ -1,0 +1,26 @@
+# Environment secrets
+.env
+*.env
+!.env.example
+!*.env.example
+
+# Dependencies & virtualenvs
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Builds
+dist/
+build/
+
+# Runtime local data & Office temp files
+backend/data/fallback_db.json
+~$*
+*.tmp
+
+# Local report artifacts (kept on disk, excluded from cloud deploy repo)
+CareerAI_Documentation_Full.*
+CareerAI_Project_Documentation.*
+1NPDPRO5.DOC

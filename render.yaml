@@ -1,0 +1,62 @@
+# Render Blueprint — CareerAI (Full-Stack 3-Tier Deployment)
+# Deploys: Python FastAPI ML Service + Node.js Express API + React/Vite Static Frontend
+
+services:
+  # 1. Python FastAPI ML & NLP Service (Groq AI + scikit-learn)
+  - type: web
+    name: careerai-ml
+    runtime: python
+    plan: free
+    rootDir: ml-service
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-120b
+
+  # 2. Node.js + Express API Gateway
+  - type: web
+    name: careerai-api
+    runtime: node
+    plan: free
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_USE_MYSQL
+        value: "false"
+      - key: ML_SERVICE_URL
+        fromService:
+          type: web
+          name: careerai-ml
+          property: host
+
+  # 3. React + Vite Static Frontend
+  - type: web
+    name: careerai-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: ./dist
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: VITE_API_BASE_URL
+        fromService:
+          type: web
+          name: careerai-api
+          property: host
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html

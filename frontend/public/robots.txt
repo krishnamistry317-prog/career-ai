@@ -1,0 +1,3 @@
+﻿User-agent: *
+Allow: /
+Sitemap: https://careerai-web-tlro.onrender.com/sitemap.xml
